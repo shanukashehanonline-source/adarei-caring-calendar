@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caring Calendar — adarei.com</title>
+  <meta name="description" content="Plan cute moments together — movie nights, walks, calls. Free, private, no login." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>💖</text></svg>">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.8); }
+    .heart-bg { background: radial-gradient(circle at 20% 20%, #ffe6ee 0, transparent 40%), radial-gradient(circle at 80% 0%, #e6f2ff 0, transparent 40%), radial-gradient(circle at 10% 80%, #fff5cc 0, transparent 40%), linear-gradient(180deg, #ffffff, #f6f7fb); }
+  </style>
+</head>
+<body class="min-h-screen heart-bg">
+  <div class="max-w-5xl mx-auto p-4 md:p-8">
+    <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold">Caring Calendar <span class="text-pink-600">💘</span></h1>
+        <p class="text-slate-600">Plan kind, simple moments together — totally free, private, no login.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="btnExportICS" class="px-3 py-2 rounded-2xl bg-pink-600 text-white shadow hover:shadow-md">Export .ics</button>
+        <button id="btnShareLink" class="px-3 py-2 rounded-2xl bg-indigo-600 text-white shadow hover:shadow-md">Share plan</button>
+        <button id="btnClearAll" class="px-3 py-2 rounded-2xl bg-slate-200 text-slate-800 hover:bg-slate-300 rounded-2xl">Reset</button>
+      </div>
+    </header>
+
+    <section class="mt-6 grid md:grid-cols-3 gap-4">
+      <div class="md:col-span-2 glass rounded-3xl p-4 md:p-6 shadow">
+        <h2 class="text-xl font-semibold mb-3">Add a caring plan</h2>
+        <form id="planForm" class="grid md:grid-cols-2 gap-3">
+          <div class="col-span-2">
+            <label class="text-sm text-slate-600">Title</label>
+            <input id="title" class="w-full border rounded-xl p-2" placeholder="Movie night 🍿, Evening walk 🚶, Phone call ☎️" required />
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">Date</label>
+            <input id="date" type="date" class="w-full border rounded-xl p-2" required />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-sm text-slate-600">Start</label>
+              <input id="startTime" type="time" class="w-full border rounded-xl p-2" />
+            </div>
+            <div>
+              <label class="text-sm text-slate-600">End</label>
+              <input id="endTime" type="time" class="w-full border rounded-xl p-2" />
+            </div>
+          </div>
+          <div class="col-span-2">
+            <label class="text-sm text-slate-600">Notes</label>
+            <textarea id="notes" class="w-full border rounded-xl p-2" rows="2" placeholder="Snacks? Favorite film? Place?"></textarea>
+          </div>
+          <div class="col-span-2 grid md:grid-cols-2 gap-3">
+            <div>
+              <label class="text-sm text-slate-600">With</label>
+              <input id="withWho" class="w-full border rounded-xl p-2" placeholder="Her/Him/Bestie/Ammi/Nangi" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center gap-2 text-sm text-slate-700"><input id="isAllDay" type="checkbox"> All day</label>
+              <label class="flex items-center gap-2 text-sm text-slate-700"><input id="isReminder" type="checkbox" checked> Reminder 30m</label>
+            </div>
+          </div>
+          <div class="col-span-2 flex gap-2">
+            <button class="px-4 py-2 bg-emerald-600 text-white rounded-2xl shadow hover:shadow-md" type="submit">Add plan</button>
+            <button id="btnTemplates" class="px-4 py-2 bg-slate-100 rounded-2xl" type="button">Quick ideas</button>
+          </div>
+        </form>
+      </div>
+      <aside class="glass rounded-3xl p-4 md:p-6 shadow">
+        <h3 class="font-semibold mb-2">Quick ideas</h3>
+        <div id="ideaList" class="flex flex-col gap-2 text-sm"></div>
+      </aside>
+    </section>
+
+    <section class="mt-6">
+      <div class="glass rounded-3xl p-4 md:p-6 shadow">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-semibold">Your plans</h2>
+          <input id="search" class="border rounded-xl p-2" placeholder="Search…" />
+        </div>
+        <div id="plansEmpty" class="text-slate-500 mt-4">No plans yet. Add your first above 💖</div>
+        <div id="plans" class="mt-4 grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 mt-8">
+      Made with ❤️ for adarei.com • Private-first • Works offline • No signup
+    </footer>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
